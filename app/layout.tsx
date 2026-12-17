@@ -5,11 +5,11 @@ import 'remark-github-blockquote-alert/alert.css'
 
 import clsx from 'clsx'
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Nunito, Playpen_Sans } from 'next/font/google'
+import { Inter, JetBrains_Mono, Playpen_Sans, Space_Grotesk } from 'next/font/google'
 import { Footer } from '~/components/footer'
 import { Header } from '~/components/header'
 import { KBarSearchProvider } from '~/components/search/kbar-provider'
-import { TiltedGridBackground } from '~/components/ui/tilted-grid-background'
+import { HideOnPaths } from '~/components/ui/hide-on-paths'
 import { SITE_METADATA } from '~/data/site-metadata'
 import { ThemeProviders } from './theme-providers'
 
@@ -20,12 +20,17 @@ const FONT_PLAYPEN_SANS = Playpen_Sans({
   variable: '--font-playpen-sans',
 })
 
-const FONT_NUNITO = Nunito({
+const FONT_INTER = Inter({
   subsets: ['latin'],
   display: 'swap',
-  style: ['normal', 'italic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-nunito',
+  variable: '--font-inter',
+})
+
+const FONT_SPACE_GROTESK = Space_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['500', '600', '700'],
+  variable: '--font-space-grotesk',
 })
 
 const FONT_JETBRAINS_MONO = JetBrains_Mono({
@@ -84,7 +89,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang={SITE_METADATA.language}
       className={clsx(
         'w-full overflow-x-hidden scroll-smooth',
-        FONT_NUNITO.variable,
+        FONT_INTER.variable,
+        FONT_SPACE_GROTESK.variable,
         FONT_JETBRAINS_MONO.variable,
         FONT_PLAYPEN_SANS.variable
       )}
@@ -123,13 +129,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ])}
         suppressHydrationWarning
       >
-        <TiltedGridBackground className="inset-x-0 top-0 z-[-1] h-[50vh]" />
         <ThemeProviders>
           <KBarSearchProvider configs={SITE_METADATA.search.kbarConfigs}>
-            <Header />
+            <HideOnPaths paths={['/links']}>
+              <Header />
+            </HideOnPaths>
             <main className="mb-auto grow">{children}</main>
           </KBarSearchProvider>
-          <Footer />
+          <HideOnPaths paths={['/links']}>
+            <Footer />
+          </HideOnPaths>
         </ThemeProviders>
       </body>
     </html>
