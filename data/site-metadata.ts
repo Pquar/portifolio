@@ -1,6 +1,6 @@
 export const SITE_METADATA = {
   city: 'Balneário Camboriú',
-  instagram: 'https://instagram.com/proquar',
+  instagram: 'https://instagram.com/aclonm.ia',
   x: 'https://x.com/fkquar',
   title: 'ACLONM Software – Tecnologia que impulsiona sua empresa',
   author: 'ACLONM Software',
@@ -17,7 +17,7 @@ export const SITE_METADATA = {
   email: 'clon.moura@gmail.com',
   github: 'https://github.com/pquar',
   linkedin: 'https://www.linkedin.com/in/cleiton-araujo-moura',
-  whatsapp: 'https://wa.me/5569993743315',
+  whatsapp: 'https://wa.me/5569999554381',
   locale: 'pt-BR',
   stickyNav: true,
   comments: {
