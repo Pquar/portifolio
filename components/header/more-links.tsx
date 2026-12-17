@@ -5,7 +5,6 @@ import { ChevronDown } from 'lucide-react'
 import { Fragment } from 'react'
 import { GrowingUnderline } from '~/components/ui/growing-underline'
 import { Link } from '~/components/ui/link'
-import { Twemoji } from '~/components/ui/twemoji'
 import { MORE_NAV_LINKS } from '~/data/navigation'
 
 export function MoreLinks() {
@@ -27,18 +26,15 @@ export function MoreLinks() {
           leaveFrom="transform opacity-100 scale-100"
           leaveTo="transform opacity-0 scale-95"
         >
-          <MenuItems className="absolute right-0 z-50 mt-2 w-36 origin-top-right translate-x-[calc(50%-42px)] rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:bg-black">
-            <div className="space-y-1 p-1">
-              {MORE_NAV_LINKS.map(({ href, title, emoji }) => (
+          <MenuItems className="absolute right-0 z-50 mt-2 w-44 origin-top-right translate-x-[calc(50%-42px)] rounded-sm border border-neutral-200 bg-white focus:outline-none dark:border-zinc-800 dark:bg-dark">
+            <div className="flex flex-col p-1.5">
+              {MORE_NAV_LINKS.map(({ href, title }) => (
                 <MenuItem key={href} as="div">
                   {({ close }) => (
-                    <Link
-                      href={href}
-                      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-gray-200 dark:hover:bg-gray-800"
-                      onClick={close}
-                    >
-                      <Twemoji emoji={emoji} />
-                      <span>{title}</span>
+                    <Link href={href} className="block px-3 py-2 font-medium" onClick={close}>
+                      <GrowingUnderline data-umami-event={`nav-more-${href.replace(/[/#]/g, '')}`}>
+                        {title}
+                      </GrowingUnderline>
                     </Link>
                   )}
                 </MenuItem>
