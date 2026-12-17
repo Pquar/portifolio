@@ -13,7 +13,7 @@ export function Hero() {
       </h1>
       <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <p className="max-w-xl text-lg leading-relaxed text-neutral-600 dark:text-zinc-400">
-          Sistemas sob medida, automação de processos com IA e o Atrix ERP — do diagnóstico ao
+          Sistemas sob medida, automação de processos com IA e o Atrix ERP. Do diagnóstico ao
           suporte, com um time que fala a língua do seu negócio.
         </p>
         <div className="flex flex-wrap gap-3">

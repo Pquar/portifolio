@@ -165,7 +165,7 @@ export function Pricing() {
         {/* ── Atrix ERP planos ── */}
         <div>
           <h3 className="mb-2 text-center text-xl font-bold text-gray-900 dark:text-white md:text-2xl">
-            Planos mensais — Atrix Gestão ERP
+            Planos mensais: Atrix Gestão ERP
           </h3>
           <p className="mb-4 text-center text-gray-500 dark:text-gray-400">
             Sem taxa de implantação. Demonstração disponível com nossos consultores.
@@ -235,7 +235,7 @@ export function Pricing() {
           <div className="mt-10 flex items-center justify-center gap-3 rounded-sm border border-dashed border-primary-300 bg-primary-50/50 px-6 py-4 dark:border-primary-700 dark:bg-primary-950/20">
             <Puzzle className="h-5 w-5 shrink-0 text-primary-600 dark:text-primary-400" />
             <p className="text-sm text-gray-700 dark:text-gray-300">
-              <span className="font-semibold">Plataforma em evolução contínua</span> — Precisa de um
+              <span className="font-semibold">Plataforma em evolução contínua.</span> Precisa de um
               módulo novo? Desenvolvemos sob demanda e integramos ao seu Atrix ERP.
             </p>
           </div>
